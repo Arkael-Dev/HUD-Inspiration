@@ -2,6 +2,8 @@
 
 File-file di bawah ini adalah biner (`.rpf`, `.asi`, `.dll`, `.ytd`, `.gfx`) dan TIDAK ada di repo ini. Unduh dari rilis asli v2.8.2 lalu ekstrak dari file `.oiv` (arsip ZIP).
 
+**Catatan:** cara paling mudah adalah impor file `.oiv` langsung lewat aplikasi OpenIV Android — importer otomatis memetakan jalur `x64` ke `android`, mendaftarkan DLC pack, dan menaikkan pool `gameconfig.xml`. Daftar di bawah ini hanya untuk cara manual (lihat `CARA-PASANG.md` Cara 2).
+
 Rilis asli:
 
 ```
@@ -12,7 +14,7 @@ https://github.com/Geckomacabre/GTA-VI-Inspired-HUD/releases/tag/v2.8.2
 
 ### Ke update.rpf — scaleform_frontend.rpf
 
-Tujuan: `update.rpf/x64/data/cdimages/scaleform_frontend.rpf`
+Tujuan (manual, di Android): `update.rpf/android/data/cdimages/scaleform_frontend.rpf` (di PC `x64`, di Android `android` — importer .oiv memetakan otomatis).
 
 | File di .oiv | Ukuran |
 |---|---|
@@ -54,7 +56,7 @@ File `.ini` dan `MiniMap.settings` sudah ada di repo ini (`mods/scripts/`).
 
 ## Dari GTA-VI-Inspired-HUD-2.8.2-LoadingScreens-Legacy.oiv (11,8 MB)
 
-Semua file di bawah ini masuk ke `update.rpf/x64/data/cdimages/scaleform_frontend.rpf` (tempat yang sama dengan `game_stream.gfx`).
+Semua file di bawah ini masuk ke `update.rpf/android/data/cdimages/scaleform_frontend.rpf` (tempat yang sama dengan `game_stream.gfx`; di PC `x64`, di Android `android`).
 
 | File di .oiv | Ukuran |
 |---|---|

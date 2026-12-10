@@ -2,24 +2,47 @@
 
 Alat yang dibutuhkan:
 - Aplikasi **OpenIV GTA V Mods** (Mod & DLC Loader, pakai Shizuku)
-- Aplikasi **OpenIV RPF Editor** (untuk edit `update.rpf`)
-- File `.oiv` Legacy v2.8.2 dari rilis asli (untuk file biner)
+- File `.oiv` Legacy v2.8.2 dan LoadingScreens v2.8.2 dari rilis asli
 
-## 1. Unduh file biner
+## Cara 1 — Impor .oiv langsung (paling mudah, terverifikasi)
 
-Unduh dari rilis asli:
+Ini cara yang sudah terbukti berhasil di Android (POCO X6 5G, Android 17, 10 Desember 2026). Importer OpenIV Android otomatis memetakan jalur `x64` ke `android`, mendaftarkan DLC pack, dan menaikkan pool `gameconfig.xml`.
+
+### 1. Unduh 2 file .oiv
+
+Dari rilis asli:
 
 ```
 https://github.com/Geckomacabre/GTA-VI-Inspired-HUD/releases/tag/v2.8.2
 ```
 
-File yang dipakai:
 - `GTA-VI-Inspired-HUD-2.8.2-Legacy.oiv` (111 MB) — HUD utama
 - `GTA-VI-Inspired-HUD-2.8.2-LoadingScreens-Legacy.oiv` (11,8 MB) — loading screen gaya GTA VI
 
-File `.oiv` itu arsip ZIP — ekstrak isinya. Daftar file biner dan tujuannya ada di `FILE-BINER.md`.
+### 2. Impor lewat OpenIV Android
 
-## 2. Edit update.rpf (pakai OpenIV RPF Editor)
+- Impor file `.oiv` Legacy dulu lewat menu impor mod di aplikasi OpenIV.
+- Impor file `.oiv` LoadingScreens dengan cara yang sama.
+- Tunggu sampai selesai. Log impor yang berhasil antara lain:
+  - `Patched RPF x64/64 -> android: dlc.rpf`
+  - `Updated RPF: update.rpf`
+  - `Already in dlclist.xml: dlcpacks:/vihud/` (dan vihudfonts, vihudanims)
+  - `Tuned gameconfig.xml`
+  - `Saved update.rpf`
+
+### 3. Main
+
+Di aplikasi OpenIV GTA V Mods, tekan **Enable Mods & Launch Game**.
+
+---
+
+## Cara 2 — Manual (kalau impor .oiv tidak bisa)
+
+Kalau aplikasi OpenIV tidak bisa impor `.oiv`, pasang manual dengan cara di bawah. File `.oiv` itu arsip ZIP — ekstrak isinya. Daftar file biner dan tujuannya ada di `FILE-BINER.md`.
+
+Alat tambahan: aplikasi **OpenIV RPF Editor** (untuk edit `update.rpf`).
+
+### 1. Edit update.rpf (pakai OpenIV RPF Editor)
 
 Buka file ini di RPF Editor:
 
@@ -29,9 +52,9 @@ Buka file ini di RPF Editor:
 
 Jangan sentuh `update2.rpf`.
 
-### a. Start screen + loading screen GTA VI
+#### a. Start screen + loading screen GTA VI
 
-Masukkan file-file ini ke dalam `update.rpf`, tepatnya ke `x64/data/cdimages/scaleform_frontend.rpf`:
+Masukkan file-file ini ke dalam `update.rpf`, tepatnya ke `android/data/cdimages/scaleform_frontend.rpf` (di Android jalurnya `android`, bukan `x64`):
 
 Dari `.oiv` utama (`content/startscreen/`):
 ```
@@ -61,7 +84,7 @@ viload_logo.ytd
 
 Total 17 file loading screen (sekitar 13 MB). Semuanya masuk ke `scaleform_frontend.rpf` yang sama.
 
-### b. Frontend (radar GTA disembunyikan, HUD yang gambar minimap)
+#### b. Frontend (radar GTA disembunyikan, HUD yang gambar minimap)
 
 Ganti file ini di `update.rpf` dengan file dari repo ini:
 
@@ -69,7 +92,7 @@ Ganti file ini di `update.rpf` dengan file dari repo ini:
 common/data/ui/frontend.xml  <-  mods/update/files/frontend.xml
 ```
 
-### c. Gameconfig (naikkan pool)
+#### c. Gameconfig (naikkan pool)
 
 Edit `common/data/gameconfig.xml` di dalam `update.rpf`. Ubah nilai pool ini:
 
@@ -81,7 +104,7 @@ DwdStore        -> 30000
 MaxExtraPedModelInfos -> 600
 ```
 
-### d. Daftarkan 3 DLC pack
+#### d. Daftarkan 3 DLC pack
 
 Edit `common/data/dlclist.xml` di dalam `update.rpf`. Tambahkan baris ini:
 
@@ -91,7 +114,7 @@ Edit `common/data/dlclist.xml` di dalam `update.rpf`. Tambahkan baris ini:
 <Item>dlcpacks:/vihudanims/</Item>
 ```
 
-## 3. Taruh DLC pack
+### 2. Taruh DLC pack
 
 Salin 3 folder ini dari `.oiv` (`content/dlcpacks/`) ke folder mods:
 
@@ -101,7 +124,7 @@ mods/dlcpacks/vihudfonts/
 mods/dlcpacks/vihudanims/
 ```
 
-## 4. Taruh scripts
+### 3. Taruh scripts
 
 Salin isi `content/scripts/` dari `.oiv` ke folder scripts game:
 
@@ -128,7 +151,7 @@ scripts/LemonUI.SHVDN3.dll
 
 File `.ini` dan `MiniMap.settings` sudah ada di repo ini (`mods/scripts/`), jadi bisa langsung dipakai.
 
-## 5. Taruh file .asi
+### 4. Taruh file .asi
 
 Salin dari `.oiv` (`content/`):
 
@@ -139,11 +162,13 @@ ViPreload.asi
 
 Taruh di samping file game (sesuai lokasi yang dipakai aplikasi mod loader kamu).
 
-## 6. Jalankan game
+### 5. Jalankan game
 
 Di aplikasi OpenIV GTA V Mods:
 - Pastikan **OpenIV Support (mods/ folder)** tercentang.
 - Tekan **Enable Mods & Launch Game**.
+
+---
 
 ## Kalau game crash / HUD tidak muncul
 
@@ -152,3 +177,9 @@ Di aplikasi OpenIV GTA V Mods:
 - Pastikan pool di `gameconfig.xml` sudah dinaikkan.
 - Coba matikan mod lain dulu (tekan **Disable Mods** untuk clean launch, lalu aktifkan lagi).
 - Kalau crash beberapa detik setelah loading atau saat lagu pertama jalan, pastikan `ViPreload.asi` ada di tempatnya.
+
+## Catatan
+
+- File `.asi` dan `.dll` Script Hook V .NET ikut terimpor bersama `.oiv`, tapi tidak akan jalan di Android (Script Hook V tidak ada di Android). Yang jalan: DLC pack, start screen, loading screen GTA VI, frontend, dan registrasi DLC.
+- Save game tidak disentuh mod ini.
+- Jangan sentuh `update2.rpf`.
